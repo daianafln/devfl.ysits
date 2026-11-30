@@ -1,0 +1,911 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Mordomo Serviços e Soluções: limpeza, organização e conservação de ambientes comerciais, escritórios e espaços profissionais.">
+
+    <meta name="theme-color" content="#173d32">
+
+    <title>Serviços Comerciais | Mordomo</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+
+        :root {
+            --verde: #173d32;
+            --verde-escuro: #102c25;
+            --dourado: #b69a63;
+            --creme: #f7f5ef;
+            --branco: #ffffff;
+            --texto: #303630;
+            --cinza: #70776f;
+            --borda: #e7e4dc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--creme);
+            color: var(--texto);
+            line-height: 1.7;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: min(1120px, 90%);
+            margin: auto;
+        }
+
+        /* CABEÇALHO */
+
+        header {
+            background: var(--verde-escuro);
+            color: var(--branco);
+            padding: 20px 0;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo {
+            font-family: 'Manrope', sans-serif;
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            display: block;
+            color: var(--dourado);
+            font-size: 10px;
+            letter-spacing: 3px;
+            font-weight: 400;
+        }
+
+        .back-link {
+            color: #eee9dc;
+            font-size: 14px;
+            transition: .3s;
+        }
+
+        .back-link:hover {
+            color: var(--dourado);
+        }
+
+        /* APRESENTAÇÃO */
+
+        .hero {
+            background: var(--verde);
+            color: var(--branco);
+            padding: 100px 0;
+        }
+
+        .eyebrow {
+            color: var(--dourado);
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 3px;
+            font-weight: 700;
+            margin-bottom: 18px;
+            display: block;
+        }
+
+        .hero h1 {
+            max-width: 780px;
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(34px, 5vw, 56px);
+            line-height: 1.15;
+            margin-bottom: 24px;
+        }
+
+        .hero p {
+            max-width: 680px;
+            color: #e3e9e4;
+            font-size: 17px;
+            margin-bottom: 32px;
+        }
+
+        .button {
+            display: inline-block;
+            background: var(--dourado);
+            color: var(--verde-escuro);
+            padding: 14px 25px;
+            border-radius: 4px;
+            font-weight: 700;
+            transition: .25s;
+        }
+
+        .button:hover {
+            background: #c9b17f;
+            transform: translateY(-2px);
+        }
+
+        /* SEÇÕES */
+
+        section {
+            padding: 78px 0;
+        }
+
+        .section-heading {
+            max-width: 730px;
+            margin-bottom: 40px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Manrope', sans-serif;
+            color: var(--verde);
+            font-size: clamp(27px, 4vw, 38px);
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+
+        .section-heading p {
+            color: var(--cinza);
+        }
+
+        /* SERVIÇOS */
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .service-card {
+            background: var(--branco);
+            border: 1px solid var(--borda);
+            border-radius: 8px;
+            padding: 30px;
+            transition: .3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--dourado);
+        }
+
+        .service-number {
+            color: var(--dourado);
+            font-weight: 700;
+            font-size: 13px;
+            letter-spacing: 2px;
+        }
+
+        .service-card h3 {
+            color: var(--verde);
+            font-family: 'Manrope', sans-serif;
+            font-size: 20px;
+            margin: 12px 0;
+        }
+
+        .service-card p {
+            color: var(--cinza);
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .service-card ul {
+            list-style: none;
+        }
+
+        .service-card li {
+            position: relative;
+            padding: 7px 0 7px 20px;
+            font-size: 14px;
+            border-bottom: 1px solid #f0eee8;
+        }
+
+        .service-card li:last-child {
+            border-bottom: none;
+        }
+
+        .service-card li::before {
+            content: "•";
+            color: var(--dourado);
+            position: absolute;
+            left: 2px;
+            font-weight: bold;
+        }
+
+        /* ATENDIMENTO FLEXÍVEL */
+
+        .flexible {
+            background: var(--verde);
+            color: var(--branco);
+        }
+
+        .flexible .section-heading h2 {
+            color: var(--branco);
+        }
+
+        .flexible .section-heading p {
+            color: #dce5df;
+        }
+
+        .flexible-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .flexible-card {
+            padding: 28px;
+            border: 1px solid rgba(255,255,255,.17);
+            background: rgba(255,255,255,.07);
+            border-radius: 7px;
+        }
+
+        .flexible-card h3 {
+            color: var(--dourado);
+            margin-bottom: 12px;
+            font-family: 'Manrope', sans-serif;
+        }
+
+        .flexible-card p {
+            color: #e4ebe6;
+            font-size: 14px;
+        }
+
+        /* MODALIDADES */
+
+        .packages {
+            background: var(--branco);
+        }
+
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .package {
+            border: 1px solid var(--borda);
+            border-radius: 7px;
+            padding: 26px;
+        }
+
+        .package h3 {
+            color: var(--verde);
+            font-family: 'Manrope', sans-serif;
+            margin-bottom: 10px;
+        }
+
+        .package p {
+            color: var(--cinza);
+            font-size: 14px;
+        }
+
+        /* AVALIAÇÃO */
+
+        .evaluation-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .evaluation-card {
+            background: var(--branco);
+            border: 1px solid var(--borda);
+            border-radius: 7px;
+            padding: 27px;
+        }
+
+        .evaluation-card h3 {
+            color: var(--verde);
+            margin-bottom: 10px;
+        }
+
+        .evaluation-card p {
+            color: var(--cinza);
+            font-size: 14px;
+        }
+
+        .notice {
+            background: #eeece3;
+            border-left: 4px solid var(--dourado);
+            padding: 25px;
+            margin-top: 30px;
+            border-radius: 4px;
+        }
+
+        .notice h3 {
+            color: var(--verde);
+            margin-bottom: 10px;
+        }
+
+        .notice p {
+            color: var(--cinza);
+            font-size: 14px;
+        }
+
+        /* CHAMADA FINAL */
+
+        .final-cta {
+            text-align: center;
+        }
+
+        .final-cta h2 {
+            font-family: 'Manrope', sans-serif;
+            color: var(--verde);
+            font-size: clamp(26px, 4vw, 36px);
+            margin-bottom: 15px;
+        }
+
+        .final-cta p {
+            color: var(--cinza);
+            max-width: 680px;
+            margin: 0 auto 25px;
+        }
+
+        /* RODAPÉ */
+
+        footer {
+            background: var(--verde-escuro);
+            color: #dce5df;
+            text-align: center;
+            padding: 30px 15px;
+            font-size: 13px;
+        }
+
+        footer strong {
+            color: var(--dourado);
+        }
+
+        /* RESPONSIVIDADE */
+
+        @media (max-width: 760px) {
+
+            .header-content {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .hero {
+                padding: 70px 0;
+            }
+
+            .services-grid,
+            .packages-grid,
+            .flexible-grid,
+            .evaluation-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 55px 0;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+
+    <header>
+
+        <div class="container header-content">
+
+            <a href="../index.html" class="logo">
+                MORDOMO
+                <span>SERVIÇOS E SOLUÇÕES</span>
+            </a>
+
+            <a href="../index.html#servicos" class="back-link">
+                ← Voltar aos serviços
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- APRESENTAÇÃO -->
+
+        <section class="hero">
+
+            <div class="container">
+
+                <span class="eyebrow">
+                    MORDOMO SERVIÇOS E SOLUÇÕES
+                </span>
+
+                <h1>
+                    Ambientes profissionais
+                    organizados, cuidados e preparados
+                    para funcionar melhor.
+                </h1>
+
+                <p>
+                    Soluções comerciais para empresas, escritórios
+                    e estabelecimentos que valorizam organização,
+                    conservação e qualidade no ambiente de trabalho.
+                </p>
+
+                <a href="../index.html#orcamento" class="button">
+                    Solicitar avaliação
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- SERVIÇOS COMERCIAIS -->
+
+        <section>
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="eyebrow">
+                        NOSSOS ATENDIMENTOS
+                    </span>
+
+                    <h2>
+                        Soluções para diferentes
+                        ambientes profissionais.
+                    </h2>
+
+                    <p>
+                        Cada espaço possui características e
+                        necessidades próprias. Por isso, nossos
+                        serviços são planejados conforme a rotina,
+                        a estrutura e o funcionamento de cada negócio.
+                    </p>
+
+                </div>
+
+
+                <div class="services-grid">
+
+
+                    <article class="service-card">
+
+                        <span class="service-number">01</span>
+
+                        <h3>Limpeza comercial</h3>
+
+                        <p>
+                            Limpeza e conservação de espaços
+                            profissionais, com atenção aos detalhes
+                            e à rotina do estabelecimento.
+                        </p>
+
+                        <ul>
+                            <li>Limpeza de escritórios</li>
+                            <li>Limpeza de salas comerciais</li>
+                            <li>Limpeza de áreas comuns</li>
+                            <li>Higienização de superfícies</li>
+                            <li>Conservação de ambientes</li>
+                        </ul>
+
+                    </article>
+
+
+                    <article class="service-card">
+
+                        <span class="service-number">02</span>
+
+                        <h3>Organização de ambientes</h3>
+
+                        <p>
+                            Organização funcional para melhorar
+                            a utilização dos espaços e facilitar
+                            as atividades diárias.
+                        </p>
+
+                        <ul>
+                            <li>Organização de escritórios</li>
+                            <li>Organização de salas e setores</li>
+                            <li>Padronização de espaços</li>
+                            <li>Organização de materiais</li>
+                            <li>Otimização de ambientes</li>
+                        </ul>
+
+                    </article>
+
+
+                    <article class="service-card">
+
+                        <span class="service-number">03</span>
+
+                        <h3>Manutenção e conservação</h3>
+
+                        <p>
+                            Cuidados periódicos para manter
+                            os ambientes profissionais limpos,
+                            organizados e agradáveis.
+                        </p>
+
+                        <ul>
+                            <li>Manutenção da limpeza</li>
+                            <li>Conservação dos espaços</li>
+                            <li>Atendimento programado</li>
+                            <li>Organização periódica</li>
+                            <li>Cuidados com áreas de circulação</li>
+                        </ul>
+
+                    </article>
+
+
+                    <article class="service-card">
+
+                        <span class="service-number">04</span>
+
+                        <h3>Atendimento personalizado</h3>
+
+                        <p>
+                            Soluções adaptadas à estrutura,
+                            aos horários e às necessidades
+                            específicas de cada empresa.
+                        </p>
+
+                        <ul>
+                            <li>Atendimentos sob demanda</li>
+                            <li>Planejamento de rotinas</li>
+                            <li>Serviços recorrentes</li>
+                            <li>Demandas específicas</li>
+                            <li>Combinação de diferentes serviços</li>
+                        </ul>
+
+                    </article>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FLEXIBILIDADE DE HORÁRIOS -->
+
+        <section class="flexible">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="eyebrow">
+                        UM DIFERENCIAL MORDOMO
+                    </span>
+
+                    <h2>
+                        Seu negócio tem horários.
+                        Nosso atendimento se adapta a eles.
+                    </h2>
+
+                    <p>
+                        Entendemos que cada empresa possui uma
+                        dinâmica de funcionamento. Por isso,
+                        oferecemos flexibilidade na programação
+                        dos atendimentos.
+                    </p>
+
+                </div>
+
+
+                <div class="flexible-grid">
+
+                    <article class="flexible-card">
+
+                        <h3>Horários flexíveis</h3>
+
+                        <p>
+                            Possibilidade de atendimento em diferentes
+                            horários, inclusive fora do horário
+                            comercial convencional.
+                        </p>
+
+                    </article>
+
+
+                    <article class="flexible-card">
+
+                        <h3>Atendimento 24 horas</h3>
+
+                        <p>
+                            Possibilidade de organizar atendimentos
+                            em empresas com funcionamento contínuo,
+                            inclusive durante a noite e a madrugada,
+                            conforme acordo prévio.
+                        </p>
+
+                    </article>
+
+
+                    <article class="flexible-card">
+
+                        <h3>Planejamento personalizado</h3>
+
+                        <p>
+                            Definição dos dias, horários e frequência
+                            conforme a operação e as necessidades
+                            de cada estabelecimento.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- MODALIDADES DE CONTRATAÇÃO -->
+
+        <section class="packages">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="eyebrow">
+                        FORMAS DE ATENDIMENTO
+                    </span>
+
+                    <h2>
+                        Contratação conforme
+                        a necessidade da empresa.
+                    </h2>
+
+                    <p>
+                        As modalidades podem ser organizadas
+                        de acordo com o volume de trabalho,
+                        a frequência e a rotina do estabelecimento.
+                    </p>
+
+                </div>
+
+
+                <div class="packages-grid">
+
+                    <article class="package">
+
+                        <h3>Atendimento pontual</h3>
+
+                        <p>
+                            Serviço contratado para uma necessidade
+                            específica, sem compromisso de recorrência.
+                        </p>
+
+                    </article>
+
+
+                    <article class="package">
+
+                        <h3>Atendimento periódico</h3>
+
+                        <p>
+                            Programação semanal, quinzenal ou
+                            em outra frequência definida conforme
+                            a necessidade do ambiente.
+                        </p>
+
+                    </article>
+
+
+                    <article class="package">
+
+                        <h3>Atendimento contínuo</h3>
+
+                        <p>
+                            Planejamento de uma rotina de serviços
+                            para empresas que necessitam de
+                            acompanhamento frequente.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ORÇAMENTO E AVALIAÇÃO -->
+
+        <section>
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="eyebrow">
+                        ORÇAMENTO PERSONALIZADO
+                    </span>
+
+                    <h2>
+                        Cada empresa possui
+                        uma necessidade diferente.
+                    </h2>
+
+                    <p>
+                        A proposta comercial é elaborada após
+                        compreender as características do espaço,
+                        as atividades necessárias e a rotina
+                        de funcionamento.
+                    </p>
+
+                </div>
+
+
+                <div class="evaluation-grid">
+
+
+                    <article class="evaluation-card">
+
+                        <h3>Videochamada gratuita</h3>
+
+                        <p>
+                            Uma maneira prática de conhecer o
+                            estabelecimento, conversar sobre as
+                            necessidades e realizar uma avaliação
+                            inicial sem custo.
+                        </p>
+
+                    </article>
+
+
+                    <article class="evaluation-card">
+
+                        <h3>Avaliação presencial</h3>
+
+                        <p>
+                            Visita ao estabelecimento para analisar
+                            diretamente o espaço, as condições
+                            e o volume de trabalho. A visita possui
+                            uma taxa previamente informada.
+                        </p>
+
+                    </article>
+
+
+                    <article class="evaluation-card">
+
+                        <h3>Produtos e materiais</h3>
+
+                        <p>
+                            A empresa poderá disponibilizar os
+                            produtos de limpeza ou solicitar
+                            o fornecimento pela Mordomo.
+                        </p>
+
+                    </article>
+
+
+                    <article class="evaluation-card">
+
+                        <h3>Equipamentos</h3>
+
+                        <p>
+                            Conforme o serviço contratado,
+                            poderá ser combinado o fornecimento
+                            dos equipamentos necessários
+                            para a execução.
+                        </p>
+
+                    </article>
+
+
+                </div>
+
+
+                <div class="notice">
+
+                    <h3>Como definimos o orçamento?</h3>
+
+                    <p>
+                        A proposta considera a metragem e as
+                        características do ambiente, o volume
+                        de trabalho, a frequência, os horários,
+                        os materiais e os equipamentos necessários.
+                        Cada orçamento é elaborado individualmente,
+                        sem tabela fixa de preços publicada.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CHAMADA FINAL -->
+
+        <section>
+
+            <div class="container final-cta">
+
+                <span class="eyebrow">
+                    MORDOMO SERVIÇOS E SOLUÇÕES
+                </span>
+
+                <h2>
+                    Sua empresa merece
+                    um ambiente bem cuidado.
+                </h2>
+
+                <p>
+                    Apresente sua necessidade e vamos desenvolver
+                    uma proposta de atendimento adequada à rotina
+                    e ao funcionamento do seu negócio.
+                </p>
+
+                <a href="../index.html#orcamento" class="button">
+                    Solicitar orçamento ↗
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+
+    <footer>
+
+        <p>
+            <strong>MORDOMO</strong>
+            — Serviços e Soluções
+        </p>
+
+        <p>
+            Profissionalismo, organização e qualidade
+            em cada atendimento.
+        </p>
+
+        <p>
+            © <span id="year"></span> Mordomo.
+            Todos os direitos reservados.
+        </p>
+
+    </footer>
+
+
+    <script>
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+    </script>
+
+</body>
+
+</html>

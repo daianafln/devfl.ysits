@@ -1,0 +1,696 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Soluções personalizadas da Mordomo: organização residencial, assistência à rotina, cuidados com pets, apoio familiar e gestão de hospedagens.">
+  <title>Soluções Personalizadas | Mordomo Serviços e Soluções</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --green: #173b32;
+      --green-dark: #102b25;
+      --gold: #bd9b62;
+      --cream: #f7f5ef;
+      --white: #ffffff;
+      --text: #343b37;
+      --muted: #737b75;
+      --line: #e8e5dc;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+      padding: 19px 0;
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brand {
+      color: var(--green);
+      font-family: 'Manrope', sans-serif;
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .brand span {
+      color: var(--gold);
+    }
+
+    .back-link {
+      color: var(--green);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .back-link:hover {
+      color: var(--gold);
+    }
+
+    .hero {
+      background: var(--green-dark);
+      color: var(--white);
+      padding: 105px 0 100px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 380px;
+      height: 380px;
+      border: 1px solid rgba(189, 155, 98, 0.25);
+      border-radius: 50%;
+      right: -100px;
+      top: -150px;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(36px, 5vw, 57px);
+      line-height: 1.15;
+      max-width: 760px;
+      margin-bottom: 24px;
+      letter-spacing: -1.5px;
+    }
+
+    .hero p {
+      max-width: 680px;
+      color: #d9e0db;
+      font-size: 17px;
+    }
+
+    .hero-button {
+      display: inline-block;
+      margin-top: 32px;
+      background: var(--gold);
+      color: var(--green-dark);
+      padding: 14px 25px;
+      border-radius: 4px;
+      font-weight: 700;
+      transition: .3s;
+    }
+
+    .hero-button:hover {
+      background: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .intro {
+      padding: 85px 0 55px;
+      text-align: center;
+    }
+
+    .section-label {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .intro h2,
+    .section-heading h2 {
+      font-family: 'Manrope', sans-serif;
+      color: var(--green);
+      font-size: clamp(27px, 4vw, 38px);
+      line-height: 1.25;
+      margin-bottom: 17px;
+    }
+
+    .intro p {
+      max-width: 760px;
+      margin: auto;
+      color: var(--muted);
+    }
+
+    .services {
+      padding: 25px 0 90px;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .service-card {
+      padding: 34px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: var(--white);
+      transition: .3s;
+    }
+
+    .service-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(16, 43, 37, 0.06);
+    }
+
+    .number {
+      color: var(--gold);
+      font-family: 'Manrope', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 13px;
+    }
+
+    .service-card h3 {
+      color: var(--green);
+      font-family: 'Manrope', sans-serif;
+      font-size: 21px;
+      line-height: 1.35;
+      margin-bottom: 13px;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 17px;
+    }
+
+    .service-card ul {
+      list-style: none;
+    }
+
+    .service-card li {
+      position: relative;
+      padding-left: 19px;
+      margin: 8px 0;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .service-card li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 11px;
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+    }
+
+    .highlight {
+      background: var(--cream);
+      padding: 85px 0;
+    }
+
+    .highlight-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 55px;
+    }
+
+    .highlight h2 {
+      font-family: 'Manrope', sans-serif;
+      color: var(--green);
+      font-size: clamp(28px, 4vw, 39px);
+      line-height: 1.25;
+      margin-bottom: 20px;
+    }
+
+    .highlight p {
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .highlight-list {
+      background: var(--white);
+      padding: 32px;
+      border-radius: 7px;
+      border-left: 3px solid var(--gold);
+    }
+
+    .highlight-list h3 {
+      font-family: 'Manrope', sans-serif;
+      color: var(--green);
+      margin-bottom: 15px;
+      font-size: 19px;
+    }
+
+    .highlight-list p {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .highlight-list p:last-child {
+      border-bottom: none;
+    }
+
+    .how {
+      padding: 85px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 45px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .step {
+      text-align: center;
+      padding: 25px 20px;
+    }
+
+    .step-number {
+      width: 43px;
+      height: 43px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      margin: 0 auto 18px;
+    }
+
+    .step h3 {
+      color: var(--green);
+      font-family: 'Manrope', sans-serif;
+      font-size: 18px;
+      margin-bottom: 9px;
+    }
+
+    .step p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .notice {
+      background: var(--green);
+      color: var(--white);
+      padding: 65px 0;
+      text-align: center;
+    }
+
+    .notice h2 {
+      font-family: 'Manrope', sans-serif;
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+
+    .notice p {
+      max-width: 760px;
+      margin: auto;
+      color: #dce4df;
+      font-size: 14px;
+    }
+
+    .contact {
+      padding: 80px 0;
+      text-align: center;
+      background: var(--cream);
+    }
+
+    .contact h2 {
+      color: var(--green);
+      font-family: 'Manrope', sans-serif;
+      font-size: 32px;
+      margin-bottom: 14px;
+    }
+
+    .contact p {
+      color: var(--muted);
+      max-width: 650px;
+      margin: 0 auto 25px;
+    }
+
+    .contact-button {
+      display: inline-block;
+      background: var(--green);
+      color: var(--white);
+      padding: 14px 27px;
+      border-radius: 4px;
+      font-weight: 700;
+      transition: .3s;
+    }
+
+    .contact-button:hover {
+      background: var(--gold);
+      color: var(--green-dark);
+    }
+
+    footer {
+      background: var(--green-dark);
+      color: #dce4df;
+      text-align: center;
+      padding: 25px 15px;
+      font-size: 13px;
+    }
+
+    footer strong {
+      color: var(--gold);
+    }
+
+    @media (max-width: 760px) {
+      .hero {
+        padding: 75px 0;
+      }
+
+      .service-grid,
+      .highlight-content,
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .service-card {
+        padding: 27px;
+      }
+
+      .intro {
+        padding: 65px 0 40px;
+      }
+
+      .highlight,
+      .how {
+        padding: 65px 0;
+      }
+
+      .header-content {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container header-content">
+      <a href="../index.html" class="brand">MORDOMO<span>.</span></a>
+      <a href="../index.html#servicos" class="back-link">← Voltar para os serviços</a>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">Mordomo Serviços e Soluções</div>
+        <h1>Soluções que se adaptam à sua rotina.</h1>
+        <p>
+          Mais do que executar tarefas, oferecemos assistência e soluções
+          personalizadas para facilitar o dia a dia, cuidar dos detalhes
+          e tornar ambientes e rotinas mais funcionais.
+        </p>
+        <a href="../index.html#orcamento" class="hero-button">Solicitar atendimento</a>
+      </div>
+    </section>
+
+    <section class="intro">
+      <div class="container">
+        <div class="section-label">Além dos serviços tradicionais</div>
+        <h2>O que você precisa, do jeito que precisa.</h2>
+        <p>
+          Cada pessoa, família e imóvel possui necessidades próprias.
+          Por isso, a Mordomo desenvolve atendimentos sob medida,
+          considerando a rotina, as prioridades e os objetivos de cada cliente.
+        </p>
+      </div>
+    </section>
+
+    <section class="services">
+      <div class="container">
+        <div class="service-grid">
+
+          <article class="service-card">
+            <div class="number">01 / ORGANIZAÇÃO</div>
+            <h3>Organização funcional da residência</h3>
+            <p>
+              Organização pensada a partir da maneira como cada pessoa
+              utiliza e vivencia os ambientes.
+            </p>
+            <ul>
+              <li>Organização de ambientes, armários e espaços</li>
+              <li>Padronização e categorização de itens</li>
+              <li>Mapeamento de necessidades da residência</li>
+              <li>Listas de compras e reposição de materiais</li>
+              <li>Otimização de espaços e praticidade na rotina</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <div class="number">02 / ASSISTÊNCIA</div>
+            <h3>Assistência pessoal e tarefas externas</h3>
+            <p>
+              Apoio em demandas cotidianas que exigem tempo,
+              organização e acompanhamento.
+            </p>
+            <ul>
+              <li>Recebimento de mercadorias e encomendas</li>
+              <li>Envio e retirada de itens em estabelecimentos e correios</li>
+              <li>Resolução de tarefas externas previamente combinadas</li>
+              <li>Organização de demandas e compromissos</li>
+              <li>Suporte prático para necessidades específicas</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <div class="number">03 / HOSPEDAGEM</div>
+            <h3>Preparação e gestão de imóveis para hospedagem</h3>
+            <p>
+              Suporte para proprietários que desejam preparar e disponibilizar
+              seus imóveis para locação por temporada.
+            </p>
+            <ul>
+              <li>Avaliação das necessidades e estrutura do imóvel</li>
+              <li>Orientação sobre itens, equipamentos e compras</li>
+              <li>Organização e preparação dos ambientes</li>
+              <li>Apoio na criação e publicação de anúncios</li>
+              <li>Preparação do imóvel antes da chegada dos hóspedes</li>
+              <li>Recepção, check-in, entrega e recebimento de chaves</li>
+              <li>Acompanhamento do check-out e organização pós-estadia</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <div class="number">04 / CUIDADO ANIMAL</div>
+            <h3>Cuidados e assistência para pets</h3>
+            <p>
+              Apoio aos tutores que precisam de alguém de confiança
+              para cuidar dos animais em momentos específicos.
+            </p>
+            <ul>
+              <li>Cuidados com animais durante ausências dos tutores</li>
+              <li>Alimentação conforme orientações fornecidas</li>
+              <li>Companhia e atenção aos pets</li>
+              <li>Passeios com cães, mediante avaliação</li>
+              <li>Atendimento programado para fins de semana e viagens</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <div class="number">05 / APOIO FAMILIAR</div>
+            <h3>Acompanhamento infantil e apoio pedagógico</h3>
+            <p>
+              Suporte à rotina infantil e às necessidades de acompanhamento
+              e aprendizagem, conforme o serviço contratado.
+            </p>
+            <ul>
+              <li>Acompanhamento de crianças em atividades cotidianas</li>
+              <li>Apoio na organização da rotina infantil</li>
+              <li>Auxílio em tarefas escolares</li>
+              <li>Reforço escolar e acompanhamento pedagógico</li>
+              <li>Atividades educativas previamente combinadas</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <div class="number">06 / SOLUÇÕES DIGITAIS</div>
+            <h3>Presença digital e divulgação</h3>
+            <p>
+              Soluções digitais para apresentar serviços, imóveis
+              e negócios de maneira profissional na internet.
+            </p>
+            <ul>
+              <li>Criação de sites institucionais</li>
+              <li>Páginas para divulgação de imóveis e hospedagens</li>
+              <li>Apresentação digital de serviços e negócios</li>
+              <li>Estruturação de informações para divulgação online</li>
+              <li>Orientação para presença digital</li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="highlight">
+      <div class="container highlight-content">
+        <div>
+          <div class="section-label">Atendimento sob medida</div>
+          <h2>Uma solução pode começar com uma necessidade simples.</h2>
+          <p>
+            Nem toda demanda se encaixa em um serviço convencional.
+            Às vezes, o que o cliente precisa é de alguém que organize,
+            acompanhe, resolva ou prepare algo específico.
+          </p>
+          <p>
+            É justamente para essas situações que existem as soluções
+            personalizadas da Mordomo.
+          </p>
+        </div>
+
+        <div class="highlight-list">
+          <h3>Como podemos ajudar?</h3>
+          <p>Organizar uma rotina ou um ambiente.</p>
+          <p>Preparar uma residência para uma viagem ou hospedagem.</p>
+          <p>Resolver tarefas previamente combinadas.</p>
+          <p>Oferecer suporte em necessidades familiares.</p>
+          <p>Estruturar a divulgação de um imóvel ou negócio.</p>
+          <p>Desenvolver uma solução específica para sua necessidade.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="how">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-label">Nosso atendimento</div>
+          <h2>Como funciona?</h2>
+          <p>
+            Cada atendimento é planejado de acordo com a necessidade
+            apresentada e as possibilidades de execução.
+          </p>
+        </div>
+
+        <div class="steps">
+          <div class="step">
+            <div class="step-number">01</div>
+            <h3>Entendemos sua necessidade</h3>
+            <p>
+              Conversamos para compreender a demanda, os objetivos
+              e os detalhes do atendimento.
+            </p>
+          </div>
+
+          <div class="step">
+            <div class="step-number">02</div>
+            <h3>Planejamos a solução</h3>
+            <p>
+              Avaliamos o escopo, a disponibilidade, a localização
+              e as condições necessárias para executar o serviço.
+            </p>
+          </div>
+
+          <div class="step">
+            <div class="step-number">03</div>
+            <h3>Realizamos o atendimento</h3>
+            <p>
+              Com tudo alinhado, definimos o agendamento e
+              executamos o serviço conforme o combinado.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="notice">
+      <div class="container">
+        <h2>Cada detalhe é combinado com transparência.</h2>
+        <p>
+          Os serviços personalizados são avaliados individualmente,
+          considerando disponibilidade, distância, complexidade e
+          necessidades específicas. Atendimentos envolvendo crianças,
+          animais, deslocamentos e gestão de hospedagens exigem
+          alinhamento prévio de responsabilidades, horários e condições.
+        </p>
+      </div>
+    </section>
+
+    <section class="contact">
+      <div class="container">
+        <div class="section-label">Vamos conversar?</div>
+        <h2>Conte o que você precisa.</h2>
+        <p>
+          Se sua necessidade não está descrita nesta página,
+          entre em contato. Podemos avaliar juntos a melhor forma
+          de estruturar um atendimento.
+        </p>
+        <a href="../index.html#orcamento" class="contact-button">
+          Solicitar orçamento
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>
+      © <span id="year"></span> <strong>Mordomo Serviços e Soluções</strong>.
+      Todos os direitos reservados.
+    </p>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>

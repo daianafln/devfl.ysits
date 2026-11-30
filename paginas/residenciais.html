@@ -1,0 +1,592 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Serviços residenciais da Mordomo Serviços e Soluções: limpeza, organização e assistência personalizada para sua casa.">
+  <title>Serviços Residenciais | Mordomo Serviços e Soluções</title>
+
+  <style>
+    :root {
+      --verde: #173d32;
+      --verde-escuro: #102c25;
+      --dourado: #b69a63;
+      --creme: #f7f5ef;
+      --branco: #ffffff;
+      --texto: #303630;
+      --cinza: #70776f;
+      --borda: #e7e4dc;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--creme);
+      color: var(--texto);
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    header {
+      background: var(--verde-escuro);
+      color: var(--branco);
+      padding: 20px 0;
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .logo span {
+      display: block;
+      color: var(--dourado);
+      font-size: 10px;
+      letter-spacing: 3px;
+      font-weight: 400;
+    }
+
+    .back-link {
+      color: #eee9dc;
+      font-size: 14px;
+    }
+
+    .back-link:hover {
+      color: var(--dourado);
+    }
+
+    .hero {
+      background: var(--verde);
+      color: var(--branco);
+      padding: 95px 0 100px;
+    }
+
+    .eyebrow {
+      color: var(--dourado);
+      text-transform: uppercase;
+      font-size: 12px;
+      letter-spacing: 3px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      max-width: 760px;
+      font-size: clamp(34px, 5vw, 56px);
+      line-height: 1.15;
+      margin-bottom: 24px;
+    }
+
+    .hero p {
+      max-width: 680px;
+      color: #e3e9e4;
+      font-size: 17px;
+      margin-bottom: 32px;
+    }
+
+    .button {
+      display: inline-block;
+      background: var(--dourado);
+      color: var(--verde-escuro);
+      padding: 14px 25px;
+      border-radius: 4px;
+      font-weight: 700;
+      transition: 0.25s;
+    }
+
+    .button:hover {
+      background: #c9b17f;
+      transform: translateY(-2px);
+    }
+
+    section {
+      padding: 75px 0;
+    }
+
+    .section-heading {
+      max-width: 700px;
+      margin-bottom: 38px;
+    }
+
+    .section-heading h2 {
+      color: var(--verde);
+      font-size: clamp(27px, 4vw, 37px);
+      line-height: 1.2;
+      margin-bottom: 15px;
+    }
+
+    .section-heading p {
+      color: var(--cinza);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .service-card {
+      background: var(--branco);
+      border: 1px solid var(--borda);
+      border-radius: 8px;
+      padding: 28px;
+    }
+
+    .service-card h3 {
+      color: var(--verde);
+      font-size: 19px;
+      margin-bottom: 12px;
+    }
+
+    .service-card p {
+      color: var(--cinza);
+      font-size: 14px;
+    }
+
+    .service-card ul {
+      list-style: none;
+      margin-top: 16px;
+    }
+
+    .service-card li {
+      padding: 7px 0 7px 20px;
+      position: relative;
+      font-size: 14px;
+      border-bottom: 1px solid #f0eee8;
+    }
+
+    .service-card li:last-child {
+      border-bottom: none;
+    }
+
+    .service-card li::before {
+      content: "•";
+      color: var(--dourado);
+      position: absolute;
+      left: 2px;
+      font-weight: bold;
+    }
+
+    .packages {
+      background: var(--branco);
+    }
+
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .package {
+      border: 1px solid var(--borda);
+      padding: 25px;
+      border-radius: 7px;
+    }
+
+    .package h3 {
+      color: var(--verde);
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+
+    .package p {
+      color: var(--cinza);
+      font-size: 14px;
+    }
+
+    .notice {
+      background: #eeece3;
+      border-left: 4px solid var(--dourado);
+      padding: 25px;
+      margin-top: 30px;
+      border-radius: 4px;
+    }
+
+    .notice h3 {
+      color: var(--verde);
+      margin-bottom: 10px;
+    }
+
+    .notice p {
+      color: var(--cinza);
+      font-size: 14px;
+    }
+
+    .evaluation {
+      background: var(--verde);
+      color: var(--branco);
+    }
+
+    .evaluation .section-heading h2 {
+      color: var(--branco);
+    }
+
+    .evaluation .section-heading p {
+      color: #dce5df;
+    }
+
+    .evaluation-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .evaluation-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 7px;
+      padding: 25px;
+    }
+
+    .evaluation-card h3 {
+      color: var(--dourado);
+      margin-bottom: 10px;
+    }
+
+    .evaluation-card p {
+      color: #e4ebe6;
+      font-size: 14px;
+    }
+
+    .final-cta {
+      text-align: center;
+    }
+
+    .final-cta h2 {
+      color: var(--verde);
+      font-size: clamp(26px, 4vw, 36px);
+      margin-bottom: 15px;
+    }
+
+    .final-cta p {
+      color: var(--cinza);
+      max-width: 650px;
+      margin: 0 auto 25px;
+    }
+
+    footer {
+      background: var(--verde-escuro);
+      color: #dce5df;
+      text-align: center;
+      padding: 28px 15px;
+      font-size: 13px;
+    }
+
+    footer strong {
+      color: var(--dourado);
+    }
+
+    @media (max-width: 760px) {
+      .header-content {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .hero {
+        padding: 70px 0;
+      }
+
+      .services-grid,
+      .packages-grid,
+      .evaluation-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 55px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container header-content">
+      <a href="../index.html" class="logo">
+        MORDOMO
+        <span>SERVIÇOS E SOLUÇÕES</span>
+      </a>
+
+      <a href="../index.html#servicos" class="back-link">
+        ← Voltar aos serviços
+      </a>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">Mordomo Serviços e Soluções</div>
+
+        <h1>Serviços residenciais pensados para facilitar sua rotina.</h1>
+
+        <p>
+          Cuidamos da limpeza, organização e funcionalidade da sua casa.
+          Cada atendimento é planejado de acordo com as necessidades do
+          ambiente e a rotina de quem vive nele.
+        </p>
+
+        <a href="../index.html#orcamento" class="button">
+          Solicitar avaliação
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Nossos atendimentos</div>
+          <h2>Mais do que limpeza, cuidado com o seu espaço.</h2>
+          <p>
+            Oferecemos diferentes modalidades de atendimento residencial,
+            desde serviços pontuais até acompanhamento periódico e
+            organização personalizada.
+          </p>
+        </div>
+
+        <div class="services-grid">
+
+          <article class="service-card">
+            <h3>Limpeza residencial</h3>
+            <p>
+              Atendimento para manter a casa limpa, agradável e bem cuidada.
+            </p>
+            <ul>
+              <li>Faxina inicial</li>
+              <li>Limpeza de manutenção</li>
+              <li>Limpeza pesada</li>
+              <li>Limpeza periódica</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <h3>Organização de ambientes</h3>
+            <p>
+              Organização prática e personalizada, respeitando as
+              necessidades e os hábitos dos moradores.
+            </p>
+            <ul>
+              <li>Organização de cômodos</li>
+              <li>Organização de armários e espaços</li>
+              <li>Padronização de ambientes</li>
+              <li>Organização funcional da residência</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <h3>Preparação para eventos</h3>
+            <p>
+              Cuidado com a residência antes e depois de momentos especiais.
+            </p>
+            <ul>
+              <li>Preparação pré-festas</li>
+              <li>Organização para receber convidados</li>
+              <li>Limpeza pós-festas</li>
+              <li>Reorganização dos ambientes</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <h3>Preparação e funcionalidade da casa</h3>
+            <p>
+              Avaliação das necessidades do espaço para tornar a rotina
+              doméstica mais confortável e eficiente.
+            </p>
+            <ul>
+              <li>Mapeamento das necessidades do ambiente</li>
+              <li>Planejamento de organização</li>
+              <li>Otimização dos espaços</li>
+              <li>Adaptação à rotina dos moradores</li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="packages">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Modalidades de contratação</div>
+          <h2>Atendimentos que acompanham sua necessidade.</h2>
+          <p>
+            Você pode contratar um atendimento pontual ou escolher uma
+            frequência que faça sentido para a manutenção da sua residência.
+          </p>
+        </div>
+
+        <div class="packages-grid">
+
+          <article class="package">
+            <h3>Diária avulsa</h3>
+            <p>
+              Atendimento pontual, indicado para necessidades específicas
+              ou para a primeira avaliação e execução do serviço.
+            </p>
+          </article>
+
+          <article class="package">
+            <h3>Pacote semanal</h3>
+            <p>
+              Atendimento recorrente para quem deseja manter a residência
+              organizada e cuidada semanalmente.
+            </p>
+          </article>
+
+          <article class="package">
+            <h3>Pacote quinzenal</h3>
+            <p>
+              Atendimento periódico a cada quinze dias, conforme as
+              necessidades do ambiente.
+            </p>
+          </article>
+
+          <article class="package">
+            <h3>Pacote mensal</h3>
+            <p>
+              Atendimento mensal planejado de acordo com as condições
+              e a rotina da residência.
+            </p>
+          </article>
+
+          <article class="package">
+            <h3>Pré-eventos</h3>
+            <p>
+              Preparação e organização da casa para receber convidados
+              e realizar eventos.
+            </p>
+          </article>
+
+          <article class="package">
+            <h3>Pós-eventos</h3>
+            <p>
+              Limpeza e reorganização do ambiente após festas,
+              confraternizações e encontros.
+            </p>
+          </article>
+
+        </div>
+
+        <div class="notice">
+          <h3>Atendimento inicial e frequência</h3>
+          <p>
+            O primeiro atendimento considera as condições do ambiente e
+            o volume de trabalho necessário. Retornos após mais de 60 dias
+            são enquadrados como atendimento inicial. Para intervalos
+            menores, a avaliação considera a frequência, o estado de
+            conservação e as necessidades específicas da residência.
+            Os valores são definidos individualmente, sem tabela fixa
+            publicada.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="evaluation">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Orçamento personalizado</div>
+          <h2>Cada residência recebe uma avaliação.</h2>
+          <p>
+            Antes de definir o atendimento, buscamos compreender o espaço,
+            identificar as necessidades e estabelecer a melhor forma
+            de execução.
+          </p>
+        </div>
+
+        <div class="evaluation-grid">
+
+          <article class="evaluation-card">
+            <h3>Videochamada gratuita</h3>
+            <p>
+              Uma alternativa prática para conhecer o ambiente, conversar
+              sobre as necessidades e realizar uma avaliação inicial
+              sem custo.
+            </p>
+          </article>
+
+          <article class="evaluation-card">
+            <h3>Visita presencial</h3>
+            <p>
+              Avaliação realizada diretamente no local, mediante cobrança
+              de uma taxa previamente informada ao cliente.
+            </p>
+          </article>
+
+          <article class="evaluation-card">
+            <h3>Produtos de limpeza</h3>
+            <p>
+              O cliente pode disponibilizar os produtos ou solicitar que
+              a Mordomo forneça os materiais necessários. Essa escolha
+              influencia a composição do orçamento.
+            </p>
+          </article>
+
+          <article class="evaluation-card">
+            <h3>Equipamentos e materiais</h3>
+            <p>
+              Conforme a necessidade do serviço, também poderá ser
+              combinado o fornecimento de equipamentos e materiais
+              pela Mordomo.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container final-cta">
+        <div class="eyebrow">Mordomo Serviços e Soluções</div>
+        <h2>Sua casa, sua rotina, nossas soluções.</h2>
+        <p>
+          Conte suas necessidades e vamos avaliar a melhor forma de
+          cuidar do seu espaço, com um atendimento planejado para você.
+        </p>
+
+        <a href="../index.html#orcamento" class="button">
+          Solicitar orçamento
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>
+      <strong>MORDOMO</strong> — Serviços e Soluções
+    </p>
+    <p>Praticidade, cuidado e soluções para sua rotina.</p>
+  </footer>
+
+</body>
+</html>
